@@ -1,4 +1,10 @@
-import { Entity, PrimaryGeneratedColumn, Column, ManyToOne, OneToMany } from 'typeorm';
+import {
+  Entity,
+  PrimaryGeneratedColumn,
+  Column,
+  ManyToOne,
+  OneToMany,
+} from 'typeorm';
 import { User } from '../../users/entities/user.entity';
 import { Enrollment } from '../../enrollments/entities/enrollment.entity';
 
@@ -15,6 +21,9 @@ export class Course {
 
   @Column()
   quota: number; // Kontenjan
+
+  @Column({ nullable: true }) // nullable: true dedik ki eski kurslar hata vermesin
+  time: string;
 
   // İLİŞKİ: Bu kursu veren bir öğretmen vardır (User tablosuna bağlanır)
   @ManyToOne(() => User, (user) => user.courses, { onDelete: 'CASCADE' })

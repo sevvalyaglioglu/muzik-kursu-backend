@@ -10,6 +10,9 @@ export class CreateCourseDto {
   @IsNumber()
   quota: number;
 
+  @IsString()
+  time: string;
+
   @IsNumber()
   teacherId: number;
 }
